@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Clean & Simple Personal Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background-glow"></div>
+  
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <h1>TaskFlow</h1>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggleBtn" class="icon-btn" title="Toggle Theme" aria-label="Toggle theme">
+          <span class="theme-icon">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero / Time & Greeting -->
+    <section class="hero-card">
+      <div class="time-display" id="timeDisplay">00:00:00</div>
+      <div class="greeting" id="greetingText">Good Day!</div>
+      <div class="quote" id="quoteText">"Focus on being productive instead of busy."</div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+      <!-- Task Manager Section -->
+      <section class="card task-section">
+        <div class="card-header">
+          <h2>Tasks</h2>
+          <span class="badge" id="taskStats">0 pending</span>
+        </div>
+
+        <form id="taskForm" class="task-form">
+          <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off" required>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </form>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+          <button id="clearCompletedBtn" class="text-btn">Clear Done</button>
+        </div>
+
+        <ul class="task-list" id="taskList">
+          <!-- Tasks injected via JavaScript -->
+        </ul>
+      </section>
+
+      <!-- Quick Notes Section -->
+      <section class="card notes-section">
+        <div class="card-header">
+          <h2>Quick Notes</h2>
+          <span class="status-tag" id="notesSaveStatus">Saved</span>
+        </div>
+        <textarea id="notesArea" placeholder="Jot down quick thoughts, links, or ideas... Saves automatically!"></textarea>
+      </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with HTML, CSS & JavaScript • Simple & Lightweight</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
